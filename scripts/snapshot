@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+OUT="docs/checksums.txt"
+echo "# Checksums (sha256) — $(date -u +"%Y-%m-%dT%H:%M:%SZ")" > "$OUT"
+find . -type f \
+  -not -path "./.git/*" \
+  -not -name "*.png" -not -name "*.jpg" -not -name "*.jpeg" -not -name "*.pdf" \
+  -print0 | sort -z | xargs -0 sha256sum >> "$OUT"
+git add -A
+git commit -m "chore(snapshot): commit tree & checksums"

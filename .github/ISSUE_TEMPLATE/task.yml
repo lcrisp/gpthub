@@ -1,0 +1,15 @@
+name: Task
+description: Track a concrete piece of work
+title: "[TASK] "
+labels: [task]
+body:
+  - type: textarea
+    id: goal
+    attributes: {label: Goal, description: What outcome?}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: Steps/Checklist}
+  - type: textarea
+    id: notes
+    attributes: {label: Notes/Links}

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+n=$(printf "%04d" "$(ls docs/decisions | grep -E '^ADR-[0-9]{4}\.md$' | wc -l)")
+file="docs/decisions/ADR-${n}.md"
+cp docs/decisions/ADR-0000-template.md "$file"
+sed -i "s/0000/${n}/" "$file"
+sed -i "s/Date:.*/Date: $(date +%F)/" "$file"
+echo "Created $file"
+git add "$file"
+git commit -m "docs(ADR): scaffold ${file##*/}"
